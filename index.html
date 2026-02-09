@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín 💘</title>
+
+<style>
+body{
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg,#ff9ad5,#ffe6f2);
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  background:white;
+  border-radius:24px;
+  padding:28px;
+  max-width:520px;
+  width:94%;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+h1{
+  color:#e60073;
+}
+
+#emoji{
+  font-size:90px;
+  margin:15px 0;
+}
+
+#mensaje{
+  font-size:20px;
+  margin-bottom:15px;
+}
+
+button{
+  padding:12px 20px;
+  margin:6px;
+  font-size:16px;
+  border:none;
+  border-radius:14px;
+  background:#ff4da6;
+  color:white;
+  cursor:pointer;
+  position:relative;
+}
+
+button:hover{
+  background:#e60073;
+}
+
+.flotar{
+  animation: mover 0.4s infinite alternate;
+}
+
+@keyframes mover{
+  from{ transform: translateX(-6px); }
+  to{ transform: translateX(6px); }
+}
+
+#contador{
+  font-size:18px;
+  margin-top:12px;
+  color:#b30059;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<h1>🌷 Para la dueña de mi corazón 🌷</h1>
+
+<div id="emoji">🤔</div>
+<div id="mensaje">
+¿Estás libre este fin de semana? 😏💕
+</div>
+
+<button onclick="mal(this)">No</button>
+<button onclick="casi(this)">Sí, pero solo para uno</button>
+<button onclick="meh(this)">No sé</button>
+
+<div id="contador"></div>
+
+</div>
+
+<script>
+function mal(btn){
+  document.getElementById("emoji").innerHTML="😡";
+  document.getElementById("mensaje").innerHTML=
+  "Revisa bien que creo que no leíste bien el enunciado 😤";
+  btn.classList.add("flotar");
+}
+
+function meh(btn){
+  document.getElementById("emoji").innerHTML="😱";
+  document.getElementById("mensaje").innerHTML=
+  "¿CÓMO QUE NO SABES? 😱<br>Concéntrate mi amor.";
+  btn.classList.add("flotar");
+}
+
+function casi(btn){
+  document.getElementById("emoji").innerHTML="😏";
+  document.getElementById("mensaje").innerHTML=
+  "-_- ¿Quién es <b>UNO</b>?";
+  btn.style.display="none";
+
+  document.querySelector(".card").innerHTML += `
+  <button onclick="error()">Elías</button>
+  <button onclick="error()">Mi bebé</button>
+  <button onclick="bien()">Mi todo</button>`;
+}
+
+function error(){
+  document.getElementById("emoji").innerHTML="😭";
+  document.getElementById("mensaje").innerHTML=
+  "Revisa bien que creo que no leíste bien el enunciado 🥺";
+}
+
+function bien(){
+  document.getElementById("emoji").innerHTML="😍";
+  document.getElementById("mensaje").innerHTML=
+  "<h2>¿QUIÉN ES MI TODO?</h2>";
+
+  document.querySelector(".card").innerHTML += `
+  <button onclick="final()">Tú</button>
+  <button onclick="final()">Tú</button>
+  <button onclick="final()">Tú</button>`;
+}
+
+function final(){
+  document.getElementById("emoji").innerHTML="🥰";
+  document.getElementById("mensaje").innerHTML=
+  "<h2>💖 ALISTA ESAS MALETAS 💖</h2>\
+  <h1>🌄 NOS VAMOS A BAÑOS DE AGUA SANTA 🌄</h1>\
+  <p>San Valentín es nuestro 😌🌷</p>";
+}
+
+const fecha = new Date("Feb 14, 2026 00:00:00").getTime();
+setInterval(()=>{
+  const ahora = new Date().getTime();
+  const d = fecha - ahora;
+  const dias = Math.floor(d/(1000*60*60*24));
+  document.getElementById("contador").innerHTML =
+  "⏳ Faltan " + dias + " días para San Valentín 💕";
+},1000);
+</script>
+
+</body>
+</html>
